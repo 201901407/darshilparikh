@@ -460,6 +460,70 @@
             color: var(--text-secondary);
         }
 
+        /* Writing Section */
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .article-card {
+            display: block;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .article-card:nth-child(1) { animation-delay: 0.1s; }
+        .article-card:nth-child(2) { animation-delay: 0.2s; }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 40px rgba(96, 165, 250, 0.2);
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .article-platform {
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .article-card .project-achievement {
+            margin: 0 0 1.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: 0 6px 6px 0;
+            line-height: 1.7;
+        }
+
+        .article-excerpt {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
         /* Skills Section */
         .skills-grid {
             display: grid;
@@ -612,6 +676,16 @@
 
             .nav-links {
                 gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .article-card {
+                padding: 1.5rem;
+            }
+
+            .article-title {
+                font-size: 1.3rem;
             }
 
             .nav-links a {
@@ -675,6 +749,7 @@
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#writing" class="nav-link">Writing</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -715,7 +790,7 @@
                                 <p class="job-company">Atlan</p>
                             </div>
                         </div>
-                        <span class="job-date">Mar 2026 - present</span>
+                        <span class="job-date">Mar 2026 - Jun 2026</span>
                     </div>
                     <ul class="job-description">
                         <li>Reduced <strong>p99 latency of entity listing APIs by 90-96% </strong> by optimizing indexes, eliminating correlated subqueries, and leveraging cached data</li>
@@ -777,6 +852,26 @@
                 <p class="section-subtitle">Personal explorations & learning experiments</p>
             </div>
             <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">vulnscan</h3>
+                    <p class="project-description">
+                        A teacher-to-student vulnerability scanner for decompiled Android apps. Claude Opus 5.5 scans an app and turns its findings into general lessons. A much smaller open model, gpt-oss-20b, then rescans with those lessons in its prompt. No fine-tuning involved. The tool measures how much the small model's recall improves.
+                    </p>
+                    <div class="project-tech">
+                        <span class="project-tech-tag">Python</span>
+                        <span class="project-tech-tag">LLMs</span>
+                        <span class="project-tech-tag">Cybersecurity</span>
+                        <span class="project-tech-tag">Android</span>
+                    </div>
+                    <div class="project-achievement">
+                        <strong>Measured lift:</strong> On InsecureShop's 19 known vulnerabilities, the small model's recall rose from 54.4% to 75.4% (+21 points) while precision stayed above 95%.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/201901407/vulnscan" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                        <a href="https://medium.com/@darshilhparikh85/a-frontier-model-taught-a-small-one-to-find-vulnerabilities-heres-how-much-it-learned-444a85a6a496" target="_blank" rel="noopener" class="project-link">Read the write-up</a>
+                    </div>
+                </div>
+
                 <div class="project-card">
                     <h3 class="project-title">Bitcask-Go</h3>
                     <p class="project-description">
@@ -870,6 +965,40 @@
                         <a href="https://github.com/201901407/SuperMarket-Helper" target="_blank" class="project-link">
                             View on GitHub
                         </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Writing Section -->
+    <section id="writing" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Writing</h2>
+                <p class="section-subtitle">Articles & notes on things I've built, broken, and learned</p>
+            </div>
+            <div class="articles-list">
+                <!-- Newest first. Copy an article-card block to add an entry. -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span class="article-platform">Medium</span>
+                    </div>
+                    <h3 class="article-title">A Frontier Model Taught a Small One to Find Vulnerabilities. Here's How Much It Learned</h3>
+                    <p class="article-excerpt">
+                        Can a frontier model's security expertise be handed down without any fine-tuning? I built vulnscan to find out. Claude Opus 5.5 scans a decompiled Android app and turns what it finds into general lessons. A much smaller open model, gpt-oss-20b, then rescans the same app with those lessons in its prompt.
+                    </p>
+                    <div class="project-achievement">
+                        <strong>Result:</strong> On InsecureShop's 19 known vulnerabilities, the small model's recall rose from 54.4% to 75.4% (+21 points) while precision stayed above 95%. Four vulnerability types it never caught on its own, it caught in every run with the lessons.
+                    </div>
+                    <div class="project-tech">
+                        <span class="project-tech-tag">Cybersecurity</span>
+                        <span class="project-tech-tag">AI</span>
+                        <span class="project-tech-tag">LLMs</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://medium.com/@darshilhparikh85/a-frontier-model-taught-a-small-one-to-find-vulnerabilities-heres-how-much-it-learned-444a85a6a496" target="_blank" rel="noopener" class="project-link">Read on Medium</a>
+                        <a href="https://github.com/201901407/vulnscan" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
                     </div>
                 </div>
             </div>

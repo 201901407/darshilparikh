@@ -853,6 +853,26 @@
             </div>
             <div class="projects-grid">
                 <div class="project-card">
+                    <h3 class="project-title">knowledgebase</h3>
+                    <p class="project-description">
+                        What if RAG's biggest problem isn't retrieving the right evidence, but making sure the LLM actually sees it? knowledgebase is a context-engineering layer for multi-hop RAG. It splits each question into its separate information needs, retrieves and reranks for each one, and shares a fixed context budget between them round-robin, so no single need crowds out the evidence for another. Every claim in the answer must cite an exact source sentence, and the citations are checked in code.
+                    </p>
+                    <div class="project-tech">
+                        <span class="project-tech-tag">Go</span>
+                        <span class="project-tech-tag">RAG</span>
+                        <span class="project-tech-tag">LLMs</span>
+                        <span class="project-tech-tag">OpenSearch</span>
+                    </div>
+                    <div class="project-achievement">
+                        <strong>Results on MultiHop-RAG:</strong> Answer accuracy rose from 68.0% to 75.0% (p = 0.0075) and evidence coverage from 40.4% to 55.1%. Answerable questions wrongly declined fell by more than half, from 20.4% to 9.4%. All at the same context budget.
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/201901407/knowledgebase" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                        <a href="https://medium.com/@darshilhparikh85/context-is-king-so-choose-it-carefully-ea972aceef35" target="_blank" rel="noopener" class="project-link">Read the write-up</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
                     <h3 class="project-title">vulnscan</h3>
                     <p class="project-description">
                         A teacher-to-student vulnerability scanner for decompiled Android apps. Claude Opus 5.5 scans an app and turns its findings into general lessons. A much smaller open model, gpt-oss-20b, then rescans with those lessons in its prompt. No fine-tuning involved. The tool measures how much the small model's recall improves.
@@ -980,6 +1000,28 @@
             </div>
             <div class="articles-list">
                 <!-- Newest first. Copy an article-card block to add an entry. -->
+                <div class="article-card">
+                    <div class="article-meta">
+                        <span class="article-platform">Medium</span>
+                    </div>
+                    <h3 class="article-title">Context Is King, So Choose It Carefully</h3>
+                    <p class="article-excerpt">
+                        What if RAG's biggest problem isn't retrieving the right evidence, but making sure the LLM actually sees it? I built a context-engineering layer for multi-hop RAG that splits each question into its separate information needs and shares the context budget between them, so the evidence for every part of the question makes it in front of the model.
+                    </p>
+                    <div class="project-achievement">
+                        <strong>Result:</strong> On MultiHop-RAG, answer accuracy rose from 68.0% to 75.0% and evidence coverage from 40.4% to 55.1%, with no extra context. Answerable questions wrongly declined fell by more than half.
+                    </div>
+                    <div class="project-tech">
+                        <span class="project-tech-tag">RAG</span>
+                        <span class="project-tech-tag">AI</span>
+                        <span class="project-tech-tag">LLMs</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://medium.com/@darshilhparikh85/context-is-king-so-choose-it-carefully-ea972aceef35" target="_blank" rel="noopener" class="project-link">Read on Medium</a>
+                        <a href="https://github.com/201901407/knowledgebase" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
                 <div class="article-card">
                     <div class="article-meta">
                         <span class="article-platform">Medium</span>
